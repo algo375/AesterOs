@@ -1,0 +1,30 @@
+name: Release AsterOS
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap grub-pc-bin xorriso mtools build-essential wlroots-dev libwayland-dev python3 python3-pip
+
+      - name: Build ISO
+        run: |
+          cd build
+          sudo ./build_iso.sh
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: build/asteros.iso
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
