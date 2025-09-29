@@ -1,0 +1,10 @@
+[Unit]
+Description=AsterOS Wayland Shell
+After=graphical.target
+
+[Service]
+ExecStart=/usr/lib/asteros/shell/aster-shell
+Restart=always
+
+[Install]
+WantedBy=graphical.target
